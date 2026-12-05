@@ -1,0 +1,37 @@
+const title = document.getElementById("title");
+const genre = document.getElementById("genre");
+const stars = document.getElementById("stars");
+
+const addbtn = document.getElementById("add-btn");
+
+const allbtn = document.getElementById("all-btn");
+const action = document.getElementById("action");
+const detective = document.getElementById("detective");
+const fantasy = document.getElementById("fantasy");
+
+const list = document.getElementById("list");
+
+let films = []
+
+function update(mass) {
+    list.innerHTML = ""
+    for (let i = 0; i < mass.length; i++) {
+        list.innerHTML += `<li>${mass[i].title} - ${mass[i].genre} - ${mass[i].stars} звёзд <button onClick="DeliteItem(${mass[i].id})">Удалить</button></li>`
+    }
+}
+
+function DeliteItem(index) {
+    films = films.filter(item => item.id !== index)
+    update(films)
+}
+
+addbtn.addEventListener("click", () => {
+    let nazv = title.value;
+    let zhanr = genre.value;
+    let ocenka = stars.value;
+    if ((nazv !== "") && (zhanr !== "") && (ocenka !== "")) {
+        films.push({id: Date.now(), title: nazv, genre: zhanr, stars: ocenka});
+    }
+    title.value = ""; genre.value = ""; stars.value = "";
+    update(films)
+})
