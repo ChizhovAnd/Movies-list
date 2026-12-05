@@ -36,6 +36,11 @@ addbtn.addEventListener("click", () => {
     update(films)
 })
 
+allbtn.addEventListener("click", () => {
+    update(films)
+})
 
-
-
+action.addEventListener("click", () => {
+    let actionMovies = films.filter(item => item.genre === "боевик")
+    update(actionMovies)
+})
