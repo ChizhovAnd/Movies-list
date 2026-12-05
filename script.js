@@ -23,7 +23,7 @@ function update(mass) {
         list.innerHTML += `<li>${mass[i].title} - ${mass[i].genre} - ${mass[i].stars} звёзд <button onClick="DeliteItem(${mass[i].id})">Удалить</button></li>`
     }
     kol.innerText = mass.length
-    rating.innerText = mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length
+    rating.innerText = Math.round(mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length * 10) /10
 }
 
 function DeliteItem(index) {
