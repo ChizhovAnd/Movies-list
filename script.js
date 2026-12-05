@@ -9,6 +9,10 @@ const action = document.getElementById("action");
 const detective = document.getElementById("detective");
 const fantasy = document.getElementById("fantasy");
 
+const kol = document.getElementById("kol");
+const rating = document.getElementById("rating");
+const bestfilm = document.getElementById("bestfilm");
+
 const list = document.getElementById("list");
 
 let films = []
@@ -18,6 +22,8 @@ function update(mass) {
     for (let i = 0; i < mass.length; i++) {
         list.innerHTML += `<li>${mass[i].title} - ${mass[i].genre} - ${mass[i].stars} звёзд <button onClick="DeliteItem(${mass[i].id})">Удалить</button></li>`
     }
+    kol.innerText = mass.length
+    rating.innerText = mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length
 }
 
 function DeliteItem(index) {
@@ -41,16 +47,16 @@ allbtn.addEventListener("click", () => {
 })
 
 action.addEventListener("click", () => {
-    let actionMovies = films.filter(item => item.genre === "боевик")
+    let actionMovies = films.filter(item => item.genre.toLowerCase() === "боевик")
     update(actionMovies)
 })
 
 detective.addEventListener("click", () => {
-    let detectiveMovies = films.filter(item => item.genre === "детектив")
+    let detectiveMovies = films.filter(item => item.genre.toLowerCase() === "детектив")
     update(detectiveMovies)
 })
 
 fantasy.addEventListener("click", () => {
-    let fantasyMovies = films.filter(item => item.genre === "фантастика")
+    let fantasyMovies = films.filter(item => item.genre.toLowerCase() === "фантастика")
     update(fantasyMovies)
 })
