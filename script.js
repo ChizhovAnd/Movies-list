@@ -44,3 +44,13 @@ action.addEventListener("click", () => {
     let actionMovies = films.filter(item => item.genre === "боевик")
     update(actionMovies)
 })
+
+detective.addEventListener("click", () => {
+    let detectiveMovies = films.filter(item => item.genre === "детектив")
+    update(detectiveMovies)
+})
+
+fantasy.addEventListener("click", () => {
+    let fantasyMovies = films.filter(item => item.genre === "фантастика")
+    update(fantasyMovies)
+})
