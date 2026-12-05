@@ -35,3 +35,7 @@ addbtn.addEventListener("click", () => {
     title.value = ""; genre.value = ""; stars.value = "";
     update(films)
 })
+
+
+
+
