@@ -18,7 +18,7 @@ const list = document.getElementById("list");
 let films = []
 
 function update(mass) {
-    list.innerHTML = mass.map(item => `<li>${item.title} - ${item.genre} - ${item.stars} звёзд <button onClick="DeliteItem(${item.id})">Удалить</button></li>`).join("")
+    list.innerHTML = mass.map(item => `<li><span>${item.title} - ${item.genre} - ${item.stars} звёзд</span> <button onClick="DeliteItem(${item.id})">Удалить</button></li>`).join("")
     kol.innerText = mass.length
     if (mass.length === 0) {
         rating.innerText = "0"

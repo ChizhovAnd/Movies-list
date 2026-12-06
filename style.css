@@ -1,7 +1,6 @@
 body {
     background-color: bisque;
-    
-    margin: auto auto;
+    margin: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -16,4 +15,21 @@ body {
     margin: 0;
     border: 1px solid black;
     border-radius: 12px;
+}
+ul {
+    list-style: none;
+    padding: 0;
+}
+li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 5px 0;
+}
+
+h5 {
+    margin: 5px 0;
+}
+h2 {
+    margin: 10px 0;
 }
