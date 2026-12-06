@@ -19,12 +19,12 @@ let films = []
 
 function update(mass) {
     list.innerHTML = mass.map(item => `<li><span>${item.title} - ${item.genre} - ${item.stars} звёзд</span> <button onClick="DeliteItem(${item.id})">Удалить</button></li>`).join("")
-    kol.innerText = mass.length
+    kol.innerText = `Количество фильмов: ${mass.length}`
     if (mass.length === 0) {
-        rating.innerText = "0"
+        rating.innerText = "Средний рейтинг фильмов: 0"
         bestfilm.innerText = "Лучший фильм: нет"
     } else {
-        rating.innerText = Math.round(mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length * 10) /10
+        rating.innerText = `Средний рейтинг фильмов: ${Math.round(mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length * 10) /10}`
         let bestie = mass.reduce((acc, film) => {
             if (Number(film.stars) > Number(acc.stars)) {
                 return film
