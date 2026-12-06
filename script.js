@@ -22,11 +22,18 @@ function update(mass) {
     kol.innerText = mass.length
     if (mass.length === 0) {
         rating.innerText = "0"
+        bestfilm.innerText = "Лучший фильм: нет"
     } else {
         rating.innerText = Math.round(mass.reduce((acc, item) => acc + Number(item.stars), 0)/mass.length * 10) /10
+        let bestie = mass.reduce((acc, film) => {
+            if (Number(film.stars) > Number(acc.stars)) {
+                return film
+            }
+            return acc
+        }, films[0])
+        bestfilm.innerText = `Лучший фильм: ${bestie.title} с оценкой ${bestie.stars}`
     }
-    
-}
+}    
 
 function DeliteItem(index) {
     films = films.filter(item => item.id !== index)
