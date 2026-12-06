@@ -30,7 +30,7 @@ function update(mass) {
                 return film
             }
             return acc
-        }, films[0])
+        }, mass[0])
         bestfilm.innerText = `Лучший фильм: ${bestie.title} с оценкой ${bestie.stars}`
     }
 }    
